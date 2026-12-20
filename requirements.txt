@@ -1,3 +1,4 @@
 Django==5.2.20
 waitress==3.0.2
 python-dotenv==1.2.1
+requests==2.32.5
