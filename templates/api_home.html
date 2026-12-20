@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>3つのAPIを使ったWebアプリ</title>
+    <style>
+        body {
+            max-width: 800px;
+            margin: 30px auto;
+            padding: 0 20px;
+            font-family: sans-serif;
+            line-height: 1.7;
+        }
+
+        section {
+            margin: 20px 0;
+            padding: 18px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+        }
+
+        button {
+            padding: 8px 16px;
+            cursor: pointer;
+        }
+
+        img {
+            max-width: 300px;
+        }
+    </style>
+</head>
+<body>
+    <h1>3つのAPIを使ったWebアプリ</h1>
+    <p>使いたい機能を選んでください。</p>
+
+    <section>
+        <h2>1. 金沢の天気</h2>
+        <form method="get" action="/api-home/">
+            <input type="hidden" name="service" value="weather">
+            <button type="submit">天気を調べる</button>
+        </form>
+
+        {% if weather %}
+            <p>気温：{{ weather.temperature }} ℃</p>
+            <p>風速：{{ weather.wind_speed }} km/h</p>
+        {% endif %}
+    </section>
+
+    <section>
+        <h2>2. ランダムな犬の画像</h2>
+        <form method="get" action="/api-home/">
+            <input type="hidden" name="service" value="dog">
+            <button type="submit">犬の画像を見る</button>
+        </form>
+
+        {% if dog_image %}
+            <p><img src="{{ dog_image }}" alt="犬の画像"></p>
+        {% endif %}
+    </section>
+
+    <section>
+        <h2>3. ポケモン検索</h2>
+        <form method="get" action="/api-home/">
+            <input type="hidden" name="service" value="pokemon">
+            <label for="pokemon">ポケモンの名前（例：pikachu）：</label>
+            <input id="pokemon" name="pokemon" value="pikachu">
+            <button type="submit">検索</button>
+        </form>
+
+        {% if pokemon %}
+            <h3>{{ pokemon.name|title }}</h3>
+            <p>高さ：{{ pokemon.height }}</p>
+            <p>重さ：{{ pokemon.weight }}</p>
+            {% if pokemon.image %}
+                <img src="{{ pokemon.image }}" alt="{{ pokemon.name }}">
+            {% endif %}
+        {% endif %}
+    </section>
+
+    {% if error %}
+        <p style="color: red;">{{ error }}</p>
+    {% endif %}
+</body>
+</html>

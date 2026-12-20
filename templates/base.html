@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>SNS</title>
+</head>
+
+<body>
+
+    <nav>
+        <a href=" 'timeline' %}">タイムライン</a >
+
+        {% if user.is_authenticated %}
+            <p>こんにちは、{{ user.username }} さん</p >
+
+            <form method="POST" action="{% url 'logout' %}">
+                {% csrf_token %}
+                <button type="submit">ログアウト</button>
+            </form>
+
+        {% else %}
+            <a href="{% url 'login' %}">ログイン</a >
+            <a href="{% url 'signup' %}">ユーザー登録</a >
+        {% endif %}
+
+        <form method="GET" action="{% url 'timeline' %}">
+            <input type="search"
+                   name="q"
+                   placeholder="検索"
+                   value="{{ query|default:'' }}">
+
+            <button type="submit">検索</button>
+        </form>
+
+        <hr>
+    </nav>
+
+    {% block content %}
+    {% endblock %}
+
+</body>
+</html>

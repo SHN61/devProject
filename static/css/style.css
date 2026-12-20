@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>CSSデモ（Before）</title>
+  <style>
+    /* .card という class が付いた要素を装飾 */
+    .card {
+      width: 300px;
+      padding: 20px;
+      background-color: #f9f9f9;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+    /* .card-title という class を装飾 */
+    .card-title {
+      color: #0056b3; /* 青色 */
+      margin-top: 0;
+    }
+    /* .card-button という class を装飾 */
+    .card-button {
+      display: inline-block;
+      background-color: #007bff;
+      color: white;
+      padding: 10px 15px;
+      text-decoration: none;
+      border-radius: 4px;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2 class="card-title">CSSは「見た目」の担当</h2>
+    <p class="card-text">HTMLが「骨格」なら、CSSは「服」や「メイク」です。この文字の大きさや色をCSSで変えていきます。</p>
+    <a href="#" class="card-button">詳しく見る</a>
+  </div>
+</body>
+</html>
